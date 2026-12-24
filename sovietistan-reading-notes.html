@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Sovietistan reading notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e9e7dd;          /* carbon-copy telegraph paper */
+    --paper-deep:#dedbcd;
+    --ink:#22241f;
+    --ink-soft:#4d5044;
+    --rule:#b9b5a3;
+    --sov:#9e2b25;            /* Soviet track — stamp red */
+    --sov-wash:#f3e4e0;
+    --west:#274b6d;           /* Western track — cable blue */
+    --west-wash:#e2e8ee;
+    --meet:#5b5330;           /* joint/meetings — olive drab */
+    --mono:'IBM Plex Mono',monospace;
+    --serif:'PT Serif',Georgia,serif;
+    --disp:'Archivo Narrow',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:16.5px;
+    line-height:1.62;
+    background-image:repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(34,36,31,.025) 27px, rgba(34,36,31,.025) 28px);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* ============ MASTHEAD ============ */
+  header.mast{border-bottom:3px double var(--ink);padding:46px 0 30px;background:var(--paper-deep)}
+  .routing{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:22px}
+  .routing b{color:var(--ink);font-weight:600}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5.4vw,52px);line-height:1.04;text-transform:uppercase;letter-spacing:.015em}
+  h1 .thin{font-weight:500;color:var(--ink-soft)}
+  .deck{margin-top:16px;max-width:640px;font-size:17px;color:var(--ink-soft)}
+  .stamps{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+  .stamp{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;padding:5px 12px;border:2px solid;transform:rotate(-1.2deg)}
+  .stamp.sov{color:var(--sov);border-color:var(--sov)}
+  .stamp.west{color:var(--west);border-color:var(--west);transform:rotate(.8deg)}
+
+  /* ============ NAV ============ */
+  nav{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid #000}
+  nav .wrap{display:flex;flex-wrap:wrap;gap:0}
+  nav a{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#cfcdc0;text-decoration:none;padding:11px 14px;border-right:1px solid rgba(255,255,255,.12)}
+  nav a:first-child{border-left:1px solid rgba(255,255,255,.12)}
+  nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;outline:none}
+
+  /* ============ SECTIONS ============ */
+  section{padding:52px 0 22px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+  .sec-no{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-soft)}
+  h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(21px,3vw,28px);letter-spacing:.02em}
+  .sec-intro{max-width:700px;color:var(--ink-soft);margin:14px 0 30px;font-size:15.5px}
+  h3.sub{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:15px;margin:34px 0 14px;color:var(--ink)}
+  h3.sub::before{content:"§ ";color:var(--ink-soft)}
+
+  /* ============ TIMELINE ============ */
+  .tl{position:relative;margin:10px 0 20px;padding-left:0}
+  .tl-row{display:grid;grid-template-columns:96px 14px 1fr;gap:0 14px;position:relative}
+  .tl-row + .tl-row{margin-top:2px}
+  .tl-date{font-family:var(--mono);font-size:12px;font-weight:600;text-align:right;padding-top:10px;color:var(--ink)}
+  .tl-spine{position:relative}
+  .tl-spine::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--rule)}
+  .tl-dot{position:absolute;left:1px;top:15px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--paper);z-index:1}
+  .tl-row.sov .tl-dot{background:var(--sov)}
+  .tl-row.west .tl-dot{background:var(--west)}
+  .tl-row.meet .tl-dot{background:var(--meet)}
+  .tl-body{padding:8px 0 16px}
+  .tl-track{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+  .tl-row.sov .tl-track{color:var(--sov)}
+  .tl-row.west .tl-track{color:var(--west)}
+  .tl-row.meet .tl-track{color:var(--meet)}
+  .tl-body p{font-size:15px;margin-top:2px}
+
+  /* ============ DOCUMENT CARDS (the signature) ============ */
+  .doc{background:#f2f0e7;border:1px solid var(--rule);margin:0 0 22px;box-shadow:2px 3px 0 rgba(34,36,31,.10)}
+  .doc-route{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--rule);color:var(--ink-soft)}
+  .doc-route b{color:var(--ink);font-weight:600}
+  .chip{font-size:10px;font-weight:600;letter-spacing:.12em;padding:2px 8px;color:#fff;margin-left:auto;white-space:nowrap}
+  .doc.sov{border-left:4px solid var(--sov)}
+  .doc.west{border-left:4px solid var(--west)}
+  .doc.meet{border-left:4px solid var(--meet)}
+  .doc.sov .chip{background:var(--sov)}
+  .doc.west .chip{background:var(--west)}
+  .doc.meet .chip{background:var(--meet)}
+  .doc-main{padding:15px 18px 17px}
+  .doc-title{font-family:var(--disp);font-weight:700;font-size:18.5px;line-height:1.2}
+  .doc-title a{text-decoration:none;border-bottom:2px solid transparent}
+  .doc.sov .doc-title a:hover,.doc.sov .doc-title a:focus-visible{border-bottom-color:var(--sov);outline:none}
+  .doc.west .doc-title a:hover,.doc.west .doc-title a:focus-visible{border-bottom-color:var(--west);outline:none}
+  .doc.meet .doc-title a:hover,.doc.meet .doc-title a:focus-visible{border-bottom-color:var(--meet);outline:none}
+  .doc-main p{font-size:15px;margin-top:8px}
+  .doc-quote{font-style:italic;border-left:3px solid var(--rule);padding:2px 0 2px 14px;margin-top:10px;color:var(--ink-soft);font-size:15px}
+  .doc-foot{font-family:var(--mono);font-size:11px;color:var(--ink-soft);padding:8px 18px 11px;border-top:1px dashed var(--rule);display:flex;flex-wrap:wrap;gap:4px 20px}
+  .doc-foot a{color:var(--ink);font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px}
+  .doc-foot a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+
+  /* ============ MEETING TABLE ============ */
+  .meet-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 24px}
+  .meet-table th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;color:var(--ink-soft)}
+  .meet-table td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  .meet-table td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap;font-weight:500}
+  .tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;padding:1px 7px;color:#fff;white-space:nowrap}
+  .tag.sov{background:var(--sov)} .tag.west{background:var(--west)} .tag.meet{background:var(--meet)}
+
+  /* ============ ARCHIVES & READING ============ */
+  .arch-list{list-style:none}
+  .arch-list li{border-bottom:1px solid var(--rule);padding:15px 0}
+  .arch-name{font-family:var(--disp);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+  .arch-list p{font-size:15px;color:var(--ink-soft);margin-top:4px}
+  .arch-list a{color:var(--ink);font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+  .arch-list a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+
+  .note{background:var(--paper-deep);border:1px solid var(--rule);border-left:4px solid var(--ink);padding:16px 18px;font-size:15px;margin:26px 0}
+  .note b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+
+  footer{border-top:3px double var(--ink);margin-top:60px;padding:22px 0 46px;background:var(--paper-deep)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+
+  @media(max-width:640px){
+    .tl-row{grid-template-columns:70px 14px 1fr;gap:0 10px}
+    .tl-date{font-size:10.5px}
+    .chip{margin-left:0}
+    .meet-table th:nth-child(4),.meet-table td:nth-child(4){display:none}
+  }
+
+:root{color-scheme:light} section{padding:38px 0 10px;scroll-margin-top:40px}
+.src a{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.tl-track{font-size:11px} .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bk{font:600 12px var(--mono);color:var(--ink-soft);background:none;border:1px dashed #8d8976;padding:5px 9px;cursor:pointer;position:relative;white-space:nowrap}
+button.bk::after{content:"";position:absolute;inset:-9px -6px} .bk:focus-visible,.filt button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.after{border-style:solid;border-color:var(--rule);cursor:default}
+.inbook .bk{background:#f5d94e;color:#22241f;border:1px solid #22241f}
+.inbook .hl{background:#f7e27a;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
+.people .doc-foot{justify-content:space-between;align-items:center}
+.filt{display:flex;margin-top:22px;border:1px solid var(--ink);width:max-content;max-width:100%}
+.filt button{font:600 13px var(--mono);padding:12px 16px;border:0;background:none;color:var(--ink);cursor:pointer} .filt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.key{margin-top:12px;font-size:15px;color:var(--ink-soft);max-width:640px} .only .item:not(.inbook){display:none} .tl-body{padding-bottom:12px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.people .doc{margin:0;display:flex;flex-direction:column} .people .doc-main{flex:1}
+@media(max-width:640px){.tl-row{grid-template-columns:84px 14px 1fr}.tl-date{font-size:11.5px}nav .wrap{padding:0}nav a{flex:1;text-align:center;padding:12px 4px}}
+</style></head><body>
+<header class="mast"><div class="wrap">
+<div class="routing"><span>FILE&nbsp;<b>TKM/1118–2023</b></span><span>SERIES&nbsp;<b>READING NOTES · I</b></span><span>COMPILED&nbsp;<b>24.XII.1950+76</b></span></div>
+<h1>Turkmenistan<br><span class="thin">Sovietistan · Reading Notes</span></h1>
+<p class="deck">The key dates and people behind the first country in Erika Fatland’s book.</p>
+<div class="filt"><button id="f-all" aria-pressed="true">Everything</button><button id="f-book" aria-pressed="false">In the book (<span id="n"></span>)</button></div>
+<p class="key">Yellow means it’s in the book, checked against its preview and reviews. Tap Mark on anything else you remember reading. Your marks stay on this device.</p>
+<div class="stamps"><span class="stamp sov">ТУРКМЕНСКАЯ ССР</span><span class="stamp west">TÜRKMENISTAN</span></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#people">People</a><a href="#terms">Terms</a><a href="#disputed">Disputed</a></div></nav>
+<main class="wrap">
+<section id="timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">1118–1157</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-1118-1157" aria-pressed="false">Mark</button></div><p><span class="hl">Sultan Sanjar rules the Great Seljuk Empire from Merv, then one of the largest cities in the world.</span> <span class="src"><a href="https://en.wikipedia.org/wiki/Tomb_of_Ahmad_Sanjar">Source →</a></span></p></div></div>
+<div class="tl-row item meet "><div class="tl-date">1221</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-1221" aria-pressed="false">Mark</button></div><p><span class="hl">The Mongols destroy Merv and Kunya-Urgench, the two great cities of the region.</span> <span class="src"><a href="https://www.ucl.ac.uk/archaeology/research/merv/merv">Source →</a></span></p></div></div>
+<div class="tl-row item meet "><div class="tl-date">1372–1388</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-1372-1388" aria-pressed="false">Mark</button></div><p><span class="hl">Timur’s campaigns wreck the rebuilt Kunya-Urgench. It never recovers.</span> <span class="src"><a href="https://whc.unesco.org/document/152014">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">1869</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1869" aria-pressed="false">Mark</button></div><p><span class="hl">Russia founds the Caspian port of Krasnovodsk (now Türkmenbaşy), its foothold in Turkmen land.</span> <span class="src"><a href="https://news.mongabay.com/reference/country_studies/turkmenistan/HISTORY.html">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">9 Sep 1879</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-9-sep-1879" aria-pressed="false">Mark</button></div><p><span class="hl">First battle of Geok Tepe. The Teke Turkmens beat off General Lomakin.</span> <span class="src"><a href="https://en.wikipedia.org/wiki/Battle_of_Geok_Tepe_(1879)">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">24 Jan 1881</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-24-jan-1881" aria-pressed="false">Mark</button></div><p><span class="hl">Second battle of Geok Tepe. Skobelev mines the wall and storms the fort. About 15,000 Turkmens die, roughly 8,000 of them cut down as they fled.</span> <span class="src"><a href="https://en.wikipedia.org/wiki/Battle_of_Geok_Tepe">Source →</a></span></p></div></div>
+<div class="tl-row item sov inbook"><div class="tl-date">1881</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1881" aria-pressed="true">In the book</button></div><p><span class="hl">Russia sets up a garrison town at Ashgabat, the future capital.</span> <span class="src"><a href="https://www.everand.com/book/449941883/Sovietistan">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">Feb 1884</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-feb-1884" aria-pressed="false">Mark</button></div><p><span class="hl">Merv submits to Russia. The conquest is nearly complete.</span> <span class="src"><a href="https://api.parliament.uk/historic-hansard/commons/1884/feb/18/central-asia-annexation-of-merv">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">1916</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1916" aria-pressed="false">Mark</button></div><p><span class="hl">Revolt against the tsar spreads across Turkestan, including Turkmen areas.</span> <span class="src"><a href="https://news.mongabay.com/reference/country_studies/turkmenistan/HISTORY.html">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">1920</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1920" aria-pressed="false">Mark</button></div><p><span class="hl">The Red Army defeats Junaid Khan at Khiva. He fights on from the desert with the Basmachi.</span> <span class="src"><a href="https://en.wikipedia.org/wiki/Junaid_Khan_(Basmachi_leader)">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">Oct 1924</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-oct-1924" aria-pressed="false">Mark</button></div><p><span class="hl">The Turkmen Soviet Socialist Republic is created.</span> <span class="src"><a href="https://news.mongabay.com/reference/country_studies/turkmenistan/HISTORY.html">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">1930s</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1930s" aria-pressed="false">Mark</button></div><p><span class="hl">Forced collectivisation ends the nomadic way of life.</span> <span class="src"><a href="https://news.mongabay.com/reference/country_studies/turkmenistan/HISTORY.html">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">1935</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1935" aria-pressed="false">Mark</button></div><p><span class="hl">Turkmen riders take their Akhal-Teke horses from Ashgabat to Moscow to show Stalin the breed’s worth.</span> <span class="src"><a href="https://archive.aramcoworld.com/issue/199703/the.golden.horses.of.turkmenistan.htm">Source →</a></span></p></div></div>
+<div class="tl-row item sov inbook"><div class="tl-date">6 Oct 1948</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-6-oct-1948" aria-pressed="true">In the book</button></div><p><span class="hl">A magnitude 7.3 earthquake flattens Ashgabat. Soviet media barely report it.</span> <span class="src"><a href="https://en.wikipedia.org/wiki/1948_Ashgabat_earthquake">Source →</a></span></p></div></div>
+<div class="tl-row item sov "><div class="tl-date">1954</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1954" aria-pressed="false">Mark</button></div><p><span class="hl">Work starts on the Karakum Canal, which draws on the Amu Darya and helps drain the Aral Sea.</span> <span class="src"><a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/39225/">Source →</a></span></p></div></div>
+<div class="tl-row item sov inbook"><div class="tl-date">c. 1971</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-c-1971" aria-pressed="true">In the book</button></div><p><span class="hl">The Darvaza gas crater, the “Door to Hell”, opens after a Soviet drilling accident. The date is disputed.</span> <span class="src"><a href="https://www.rferl.org/a/turkmenistan-gas-crater-extinguish-darvaza-fire/33637002.html">Source →</a></span></p></div></div>
+<div class="tl-row item sov inbook"><div class="tl-date">1985</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-1985" aria-pressed="true">In the book</button></div><p><span class="hl">Saparmurat Niyazov becomes First Secretary of the Turkmen Communist Party.</span> <span class="src"><a href="https://www.rferl.org/a/1073601.html">Source →</a></span></p></div></div>
+<div class="tl-row item sov inbook"><div class="tl-date">Mar 1991</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-mar-1991" aria-pressed="true">In the book</button></div><p><span class="hl">In a referendum, 99.8% reportedly vote to stay in the Soviet Union.</span> <span class="src"><a href="https://www.everand.com/book/449941883/Sovietistan">Source →</a></span></p></div></div>
+<div class="tl-row item west inbook"><div class="tl-date">27 Oct 1991</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-27-oct-1991" aria-pressed="true">In the book</button></div><p><span class="hl">Independence. Niyazov, who had backed the August coup against Gorbachev, stays in charge.</span> <span class="src"><a href="https://www.rferl.org/a/1073601.html">Source →</a></span></p></div></div>
+<div class="tl-row item west "><div class="tl-date">12 Dec 1995</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-12-dec-1995" aria-pressed="false">Mark</button></div><p><span class="hl">The UN General Assembly recognises Turkmenistan’s permanent neutrality.</span> <span class="src"><a href="https://digitallibrary.un.org/record/284240">Source →</a></span></p></div></div>
+<div class="tl-row item west "><div class="tl-date">Dec 1999</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-dec-1999" aria-pressed="false">Mark</button></div><p><span class="hl">Parliament makes Niyazov president for life.</span> <span class="src"><a href="https://www.rferl.org/a/1073601.html">Source →</a></span></p></div></div>
+<div class="tl-row item west inbook"><div class="tl-date">Aug 2002</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-aug-2002" aria-pressed="true">In the book</button></div><p><span class="hl">He renames the months. January becomes Turkmenbashi and April honours his mother.</span> <span class="src"><a href="https://eurasianet.org/assassination-attempt-a-response-to-saparmurat-niyazovs-authoritarian-policies">Source →</a></span></p></div></div>
+<div class="tl-row item west "><div class="tl-date">25 Nov 2002</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-25-nov-2002" aria-pressed="false">Mark</button></div><p><span class="hl">Shots are reported at Niyazov’s motorcade. Mass arrests, torture and show trials follow.</span> <span class="src"><a href="https://cdn.osce.org/sites/default/files/f/documents/0/5/18372.pdf">Source →</a></span></p></div></div>
+<div class="tl-row item west "><div class="tl-date">2005</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-2005" aria-pressed="false">Mark</button></div><p><span class="hl">He orders the closure of regional hospitals, a year after 15,000 health workers were fired.</span> <span class="src"><a href="https://carnegieendowment.org/research/2017/05/turkmenistan-at-twenty-five-the-high-price-of-authoritarianism">Source →</a></span></p></div></div>
+<div class="tl-row item west inbook"><div class="tl-date">21 Dec 2006</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-21-dec-2006" aria-pressed="true">In the book</button></div><p><span class="hl">Niyazov dies. The speaker due to act as president is arrested, and Gurbanguly Berdimuhamedow takes over.</span> <span class="src"><a href="https://carnegieendowment.org/research/2017/05/turkmenistan-at-twenty-five-the-high-price-of-authoritarianism">Source →</a></span></p></div></div>
+<div class="tl-row item west inbook"><div class="tl-date">Apr 2013</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-apr-2013" aria-pressed="true">In the book</button></div><p><span class="hl">Berdimuhamedow wins a horse race, then falls off just past the finish. State TV cuts the fall.</span> <span class="src"><a href="https://www.rferl.org/amp/24972540.html">Source →</a></span></p></div></div>
+<div class="tl-row item west inbook"><div class="tl-date">2013</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><button class="bk" id="m-2013" aria-pressed="true">In the book</button></div><p><span class="hl">Ashgabat takes the world record for the highest concentration of marble-clad buildings.</span> <span class="src"><a href="https://www.everand.com/book/449941883/Sovietistan">Source →</a></span></p></div></div>
+<div class="tl-row item west later"><div class="tl-date">Mar 2022</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><span class="bk after">After the book</span></div><p><span class="hl">He hands the presidency to his son Serdar.</span> <span class="src"><a href="https://www.rferl.org/a/turkmenistan-berdymukhammedov-supreme-leader-legislative-body/32234499.html">Source →</a></span></p></div></div>
+<div class="tl-row item west later"><div class="tl-date">Jan 2023</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Independence</span><span class="bk after">After the book</span></div><p><span class="hl">He is named “National Leader” and heads a strengthened People’s Council.</span> <span class="src"><a href="https://www.rferl.org/a/turkmenistan-berdymukhammedov-supreme-leader-legislative-body/32234499.html">Source →</a></span></p></div></div>
+</div></section>
+
+<section id="people"><div class="sec-head"><span class="sec-no">II</span><h2>Key people</h2></div><div class="people"><article class="doc item meet "><div class="doc-route"><b>c. 1086–1157</b><span class="chip">LAST GREAT SELJUK</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Sultan Sanjar</span></div><p>Ruled from Merv for nearly 40 years. Captured by Oghuz tribesmen in 1153, escaped in 1156 and died the next year. His domed tomb still stands at Merv.</p></div><div class="doc-foot"><a href="https://en.wikipedia.org/wiki/Tomb_of_Ahmad_Sanjar">Source →</a><button class="bk" id="m-sultan-sanjar" aria-pressed="false">Mark</button></div></article>
+<article class="doc item sov "><div class="doc-route"><b>Teke commander</b><span class="chip">DEFENDER</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Dykma Serdar</span></div><p>Led the defence of Geok Tepe in 1880–81, with up to 25,000 people in the fort, no artillery and about 8,000 firearms.</p></div><div class="doc-foot"><a href="https://en.wikipedia.org/wiki/Battle_of_Geok_Tepe">Source →</a><button class="bk" id="m-dykma-serdar" aria-pressed="false">Mark</button></div></article>
+<article class="doc item sov "><div class="doc-route"><b>Russian general</b><span class="chip">CONQUEROR</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Mikhail Skobelev</span></div><p>Took Geok Tepe and let his men kill those who fled. His own report counts 6,500 bodies in the fort and 8,000 killed in the pursuit.</p></div><div class="doc-foot"><a href="https://en.wikipedia.org/wiki/Battle_of_Geok_Tepe">Source →</a><button class="bk" id="m-mikhail-skobelev" aria-pressed="false">Mark</button></div></article>
+<article class="doc item sov "><div class="doc-route"><b>d. 1938</b><span class="chip">REBEL</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Junaid Khan</span></div><p>Yomut Turkmen chief. Overthrew the Khan of Khiva in 1918 and ruled through a puppet. Fought the Soviets after 1920 and died in exile in Afghanistan.</p></div><div class="doc-foot"><a href="https://en.wikipedia.org/wiki/Junaid_Khan_(Basmachi_leader)">Source →</a><button class="bk" id="m-junaid-khan" aria-pressed="false">Mark</button></div></article>
+<article class="doc item west inbook"><div class="doc-route"><b>1940–2006</b><span class="chip">TURKMENBASHI</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Saparmurat Niyazov</span></div><p>Orphaned by the war and the 1948 earthquake. Soviet party boss, then dictator. “Turkmenbashi” means head of all Turkmens. Built the gold statues and made his book, the Ruhnama, compulsory.</p></div><div class="doc-foot"><a href="https://www.rferl.org/a/1073601.html">Source →</a><button class="bk" id="m-saparmurat-niyazov" aria-pressed="true">In the book</button></div></article>
+<article class="doc item west inbook"><div class="doc-route"><b>d. 1948</b><span class="chip">THE MOTHER</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Gurbansoltan Eje</span></div><p>Niyazov’s mother, killed in the 1948 earthquake with two of his brothers. He made her a national cult figure and named April after her.</p></div><div class="doc-foot"><a href="https://www.rferl.org/a/1073601.html">Source →</a><button class="bk" id="m-gurbansoltan-eje" aria-pressed="true">In the book</button></div></article>
+<article class="doc item west "><div class="doc-route"><b>Jailed 2002</b><span class="chip">OPPONENT</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Boris Shikhmuradov</span></div><p>Former deputy prime minister accused of leading the 2002 attack. Confessed on television and was given 25 years, then life. His family was told nothing of him in the months that followed.</p></div><div class="doc-foot"><a href="https://cdn.osce.org/sites/default/files/f/documents/0/5/18372.pdf">Source →</a><button class="bk" id="m-boris-shikhmuradov" aria-pressed="false">Mark</button></div></article>
+<article class="doc item west inbook"><div class="doc-route"><b>President 2006–22</b><span class="chip">ARKADAG</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Gurbanguly Berdimuhamedow</span></div><p>Dentist, then health minister, then president. “Arkadag” means protector. Moved Niyazov’s rotating gold statue in 2010 and put up his own, on horseback, in 2015.</p></div><div class="doc-foot"><a href="https://www.globalsecurity.org/military/library/news/2015/05/mil-150525-rferl02.htm">Source →</a><button class="bk" id="m-gurbanguly-berdimuhamedow" aria-pressed="true">In the book</button></div></article>
+<article class="doc item west later"><div class="doc-route"><b>President since 2022</b><span class="chip">THE SON</span></div><div class="doc-main"><div class="doc-title"><span class="hl">Serdar Berdimuhamedow</span></div><p>Gurbanguly’s son. Holds the presidency, while his father keeps the title of National Leader.</p></div><div class="doc-foot"><a href="https://www.rferl.org/a/turkmenistan-berdymukhammedov-supreme-leader-legislative-body/32234499.html">Source →</a><span class="bk after">After the book</span></div></article>
+</div></section>
+
+<section id="terms"><div class="sec-head"><span class="sec-no">III</span><h2>Terms</h2></div><ul class="arch-list"><li><div class="arch-name">Teke</div><p>One of the main Turkmen tribes. They held Geok Tepe and Merv, and gave their name to the Akhal-Teke horse. </p></li>
+<li><div class="arch-name">Basmachi</div><p>Central Asian fighters who resisted Soviet rule in the 1920s and early 1930s. </p></li>
+<li><div class="arch-name">Ruhnama</div><p>“Book of the Soul”. Niyazov’s mix of history and moral guidance, once required for school and university. </p></li>
+<li><div class="arch-name">Karakum</div><p>The desert that covers most of the country. </p></li>
+</ul></section>
+
+<section id="disputed"><div class="sec-head"><span class="sec-no">IV</span><h2>Handle with care</h2></div><ul class="arch-list"><li><div class="arch-name">Merv, 1221</div><p>Medieval writers claim 700,000 to over a million dead. Archaeologists accept a massacre but think the numbers grew in the telling. <a href="https://www.ucl.ac.uk/archaeology/research/merv/merv">Source →</a></p></li>
+<li><div class="arch-name">Earthquake, 1948</div><p>Estimates run from 10,000 to 110,000, and some sources go higher. Soviet secrecy means there is no reliable count. <a href="https://en.wikipedia.org/wiki/1948_Ashgabat_earthquake">Source →</a></p></li>
+<li><div class="arch-name">Darvaza crater</div><p>1971 is the popular date. No records have surfaced, and some geologists say it collapsed in the 1960s and was lit later. By 2025 the fire was much weaker. <a href="https://en.wikipedia.org/wiki/Darvaza_gas_crater">Source →</a></p></li>
+<li><div class="arch-name">The 2002 attack</div><p>The OSCE’s investigator could not say what really happened, but found the official account doubtful. <a href="https://cdn.osce.org/sites/default/files/f/documents/0/5/18372.pdf">Source →</a></p></li>
+</ul></section>
+
+<div class="note"><b>About these notes</b> — Researched from outside sources, not copied from the book, so Fatland may give different figures. Unmarked entries may still be in the book. <a href="https://www.hachette.co.uk/titles/erika-fatland/sovietistan/9780857057754">Publisher’s page →</a></div>
+</main>
+<footer><div class="wrap"><div>Compiled with Claude · sources as linked</div><div>2026 · <b>gnutmi</b> · hosted on GitHub&nbsp;Pages</div></div></footer>
+<script>{
+const K='sovietistan-marks',$=i=>document.getElementById(i);let m={};
+try{m=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const count=()=>$('n').textContent=document.querySelectorAll('.item.inbook').length;
+const set=(b,on)=>{b.closest('.item').classList.toggle('inbook',on);b.setAttribute('aria-pressed',on);b.textContent=on?'In the book':'Mark'};
+document.querySelectorAll('button.bk').forEach(b=>{
+  if(b.id in m)set(b,m[b.id]);
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(b,on);m[b.id]=on;try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}count()}});
+const f=o=>{document.body.classList.toggle('only',o);$('f-book').setAttribute('aria-pressed',o);$('f-all').setAttribute('aria-pressed',!o)};
+$('f-all').onclick=()=>f(false);$('f-book').onclick=()=>f(true);count();
+}</script>
+</body></html>
