@@ -54,12 +54,13 @@
   .lede b{color:var(--ink);font-weight:600}
 
   /* ============ REGISTER ============ */
-  main{flex:1 0 auto;padding:44px 0 20px}
+  main.wrap{flex:1 0 auto;padding-top:40px;padding-bottom:20px}
   .reg-head{
     display:flex;align-items:baseline;justify-content:space-between;gap:16px;
     border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:4px;
   }
-  .reg-head h2{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .reg-head h2{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+  .shelf + .shelf{margin-top:52px}
   .reg-head .count{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
 
   .register{list-style:none}
@@ -147,35 +148,46 @@
 </header>
 
 <main class="wrap">
-  <div class="reg-head">
-    <h2>The register</h2>
-    <span class="count" id="count"></span>
-  </div>
-
-  <ul class="register" id="register">
-    <!-- Cards render here from the DOSSIERS list below. -->
-  </ul>
-
-  <!-- No-JS fallback: real links so the archive is always reachable. -->
-  <noscript>
-    <ul class="register">
-      <li><a class="file" style="--spine:#9c7a3c" href="holodomor-primary-sources.html">
-        <div class="file-top"><span class="file-no">FILE HOL/1932–33</span><span class="open">Open file →</span></div>
-        <div class="file-title">The Holodomor</div>
-        <p class="file-blurb">Primary sources on the famine in Soviet Ukraine.</p>
-      </a></li>
-      <li><a class="file" style="--spine:#9e2b25" href="korean-war-primary-sources.html">
-        <div class="file-top"><span class="file-no">FILE KOR/1945–1953</span><span class="open">Open file →</span></div>
-        <div class="file-title">The Korean War</div>
-        <p class="file-blurb">The declassified record of the war's origins, conduct, and disputes.</p>
-      </a></li>
-      <li><a class="file" style="--spine:#2f6460" href="sovietistan-reading-notes.html">
+  <section class="shelf" aria-labelledby="books-title">
+    <div class="reg-head">
+      <h2 id="books-title">Book notes</h2>
+      <span class="count" id="books-count"></span>
+    </div>
+    <ul class="register" id="books">
+      <!-- Cards render here from the DOSSIERS list below. -->
+    </ul>
+    <!-- No-JS fallback -->
+    <noscript><ul class="register">
+      <li><a class="file in" style="--spine:#2f6460" href="sovietistan-reading-notes.html">
         <div class="file-top"><span class="file-no">FILE TKM/1118–2023</span><span class="open">Open file →</span></div>
         <div class="file-title">Sovietistan: Turkmenistan</div>
         <p class="file-blurb">Reading notes to go with Erika Fatland's book.</p>
       </a></li>
+    </ul></noscript>
+  </section>
+
+  <section class="shelf" aria-labelledby="events-title">
+    <div class="reg-head">
+      <h2 id="events-title">Historical events</h2>
+      <span class="count" id="events-count"></span>
+    </div>
+    <ul class="register" id="events">
+      <!-- Cards render here from the DOSSIERS list below. -->
     </ul>
-  </noscript>
+    <!-- No-JS fallback -->
+    <noscript><ul class="register">
+      <li><a class="file in" style="--spine:#9c7a3c" href="holodomor-primary-sources.html">
+        <div class="file-top"><span class="file-no">FILE HOL/1932–33</span><span class="open">Open file →</span></div>
+        <div class="file-title">The Holodomor</div>
+        <p class="file-blurb">Primary sources on the famine in Soviet Ukraine.</p>
+      </a></li>
+      <li><a class="file in" style="--spine:#9e2b25" href="korean-war-primary-sources.html">
+        <div class="file-top"><span class="file-no">FILE KOR/1945–1953</span><span class="open">Open file →</span></div>
+        <div class="file-title">The Korean War</div>
+        <p class="file-blurb">The declassified record of the war's origins, conduct, and disputes.</p>
+      </a></li>
+    </ul></noscript>
+  </section>
 </main>
 
 <footer>
@@ -189,11 +201,13 @@
 /* ============================================================
    THE REGISTER
    To add a dossier later: drop its .html file in this folder,
-   then copy one block below and edit the five fields.
+   then copy one block below and edit the fields.
+   section: "books" (Book notes) or "events" (Historical events).
    Order top-to-bottom = order shown on the page.
    ============================================================ */
 const DOSSIERS = [
   {
+    section: "events",
     file:  "HOL/1932–33",
     href:  "holodomor-primary-sources.html",
     title: "The Holodomor",
@@ -203,6 +217,7 @@ const DOSSIERS = [
     spine: "#9c7a3c"   /* grain-bronze */
   },
   {
+    section: "events",
     file:  "KOR/1945–1953",
     href:  "korean-war-primary-sources.html",
     title: "The Korean War",
@@ -212,6 +227,7 @@ const DOSSIERS = [
     spine: "#9e2b25"   /* telegraph red */
   },
   {
+    section: "books",
     file:  "TKM/1118–2023",
     href:  "sovietistan-reading-notes.html",
     title: "Sovietistan: Turkmenistan",
@@ -220,17 +236,17 @@ const DOSSIERS = [
     tags:  ["Reading notes", "Timeline", "Key people", "Disputed facts"],
     spine: "#2f6460"   /* carpet teal */
   }
-  /* ,{ file:"XXX/0000", href:"new-file.html", title:"...", span:"...", blurb:"...", tags:["...","..."], spine:"#20242b" } */
+  /* ,{ section:"events", file:"XXX/0000", href:"new-file.html", title:"...", span:"...", blurb:"...", tags:["...","..."], spine:"#20242b" } */
 ];
 
 /* ---- render ---- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const reg = document.getElementById("register");
+const pad = n => String(n).padStart(2, "0");
 
-if (!DOSSIERS.length){
-  reg.innerHTML = '<li class="empty">No files in the register yet. Add one to the DOSSIERS list in this page.</li>';
-} else {
-  reg.innerHTML = DOSSIERS.map(d => `
+for (const id of ["books", "events"]){
+  const files = DOSSIERS.filter(d => d.section === id);
+  document.getElementById(id + "-count").textContent = pad(files.length) + (files.length === 1 ? " file" : " files");
+  document.getElementById(id).innerHTML = files.map(d => `
     <li>
       <a class="file" style="--spine:${esc(d.spine || "#20242b")}" href="${esc(d.href)}">
         <div class="file-top">
@@ -246,10 +262,7 @@ if (!DOSSIERS.length){
 }
 
 /* counts */
-const n = DOSSIERS.length;
-const pad = String(n).padStart(2, "0");
-document.getElementById("acc").textContent = pad;
-document.getElementById("count").textContent = n === 1 ? "01 file" : pad + " files";
+document.getElementById("acc").textContent = pad(DOSSIERS.length);
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* gentle staggered reveal, reduced-motion aware */
