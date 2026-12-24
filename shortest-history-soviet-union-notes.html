@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>The Shortest History of the Soviet Union</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e9e7dd;          /* carbon-copy telegraph paper */
+    --paper-deep:#dedbcd;
+    --ink:#22241f;
+    --ink-soft:#4d5044;
+    --rule:#b9b5a3;
+    --sov:#9e2b25;            /* Soviet track — stamp red */
+    --sov-wash:#f3e4e0;
+    --west:#274b6d;           /* Western track — cable blue */
+    --west-wash:#e2e8ee;
+    --meet:#5b5330;           /* joint/meetings — olive drab */
+    --mono:'IBM Plex Mono',monospace;
+    --serif:'PT Serif',Georgia,serif;
+    --disp:'Archivo Narrow',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:16.5px;
+    line-height:1.62;
+    background-image:repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(34,36,31,.025) 27px, rgba(34,36,31,.025) 28px);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* ============ MASTHEAD ============ */
+  header.mast{border-bottom:3px double var(--ink);padding:46px 0 30px;background:var(--paper-deep)}
+  .routing{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:22px}
+  .routing b{color:var(--ink);font-weight:600}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5.4vw,52px);line-height:1.04;text-transform:uppercase;letter-spacing:.015em}
+  h1 .thin{font-weight:500;color:var(--ink-soft)}
+  .deck{margin-top:16px;max-width:640px;font-size:17px;color:var(--ink-soft)}
+  .stamps{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+  .stamp{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;padding:5px 12px;border:2px solid;transform:rotate(-1.2deg)}
+  .stamp.sov{color:var(--sov);border-color:var(--sov)}
+  .stamp.west{color:var(--west);border-color:var(--west);transform:rotate(.8deg)}
+
+  /* ============ NAV ============ */
+  nav{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid #000}
+  nav .wrap{display:flex;flex-wrap:wrap;gap:0}
+  nav a{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#cfcdc0;text-decoration:none;padding:11px 14px;border-right:1px solid rgba(255,255,255,.12)}
+  nav a:first-child{border-left:1px solid rgba(255,255,255,.12)}
+  nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;outline:none}
+
+  /* ============ SECTIONS ============ */
+  section{padding:52px 0 22px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:10px}
+  .sec-no{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-soft)}
+  h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(21px,3vw,28px);letter-spacing:.02em}
+  .sec-intro{max-width:700px;color:var(--ink-soft);margin:14px 0 30px;font-size:15.5px}
+  h3.sub{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:15px;margin:34px 0 14px;color:var(--ink)}
+  h3.sub::before{content:"§ ";color:var(--ink-soft)}
+
+  /* ============ TIMELINE ============ */
+  .tl{position:relative;margin:10px 0 20px;padding-left:0}
+  .tl-row{display:grid;grid-template-columns:96px 14px 1fr;gap:0 14px;position:relative}
+  .tl-row + .tl-row{margin-top:2px}
+  .tl-date{font-family:var(--mono);font-size:12px;font-weight:600;text-align:right;padding-top:10px;color:var(--ink)}
+  .tl-spine{position:relative}
+  .tl-spine::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--rule)}
+  .tl-dot{position:absolute;left:1px;top:15px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--paper);z-index:1}
+  .tl-row.sov .tl-dot{background:var(--sov)}
+  .tl-row.west .tl-dot{background:var(--west)}
+  .tl-row.meet .tl-dot{background:var(--meet)}
+  .tl-body{padding:8px 0 16px}
+  .tl-track{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+  .tl-row.sov .tl-track{color:var(--sov)}
+  .tl-row.west .tl-track{color:var(--west)}
+  .tl-row.meet .tl-track{color:var(--meet)}
+  .tl-body p{font-size:15px;margin-top:2px}
+
+  /* ============ DOCUMENT CARDS (the signature) ============ */
+  .doc{background:#f2f0e7;border:1px solid var(--rule);margin:0 0 22px;box-shadow:2px 3px 0 rgba(34,36,31,.10)}
+  .doc-route{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--rule);color:var(--ink-soft)}
+  .doc-route b{color:var(--ink);font-weight:600}
+  .chip{font-size:10px;font-weight:600;letter-spacing:.12em;padding:2px 8px;color:#fff;margin-left:auto;white-space:nowrap}
+  .doc.sov{border-left:4px solid var(--sov)}
+  .doc.west{border-left:4px solid var(--west)}
+  .doc.meet{border-left:4px solid var(--meet)}
+  .doc.sov .chip{background:var(--sov)}
+  .doc.west .chip{background:var(--west)}
+  .doc.meet .chip{background:var(--meet)}
+  .doc-main{padding:15px 18px 17px}
+  .doc-title{font-family:var(--disp);font-weight:700;font-size:18.5px;line-height:1.2}
+  .doc-title a{text-decoration:none;border-bottom:2px solid transparent}
+  .doc.sov .doc-title a:hover,.doc.sov .doc-title a:focus-visible{border-bottom-color:var(--sov);outline:none}
+  .doc.west .doc-title a:hover,.doc.west .doc-title a:focus-visible{border-bottom-color:var(--west);outline:none}
+  .doc.meet .doc-title a:hover,.doc.meet .doc-title a:focus-visible{border-bottom-color:var(--meet);outline:none}
+  .doc-main p{font-size:15px;margin-top:8px}
+  .doc-quote{font-style:italic;border-left:3px solid var(--rule);padding:2px 0 2px 14px;margin-top:10px;color:var(--ink-soft);font-size:15px}
+  .doc-foot{font-family:var(--mono);font-size:11px;color:var(--ink-soft);padding:8px 18px 11px;border-top:1px dashed var(--rule);display:flex;flex-wrap:wrap;gap:4px 20px}
+  .doc-foot a{color:var(--ink);font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px}
+  .doc-foot a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+
+  /* ============ MEETING TABLE ============ */
+  .meet-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 24px}
+  .meet-table th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;color:var(--ink-soft)}
+  .meet-table td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+  .meet-table td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap;font-weight:500}
+  .tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;padding:1px 7px;color:#fff;white-space:nowrap}
+  .tag.sov{background:var(--sov)} .tag.west{background:var(--west)} .tag.meet{background:var(--meet)}
+
+  /* ============ ARCHIVES & READING ============ */
+  .arch-list{list-style:none}
+  .arch-list li{border-bottom:1px solid var(--rule);padding:15px 0}
+  .arch-name{font-family:var(--disp);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+  .arch-list p{font-size:15px;color:var(--ink-soft);margin-top:4px}
+  .arch-list a{color:var(--ink);font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+  .arch-list a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+
+  .note{background:var(--paper-deep);border:1px solid var(--rule);border-left:4px solid var(--ink);padding:16px 18px;font-size:15px;margin:26px 0}
+  .note b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+
+  footer{border-top:3px double var(--ink);margin-top:60px;padding:22px 0 46px;background:var(--paper-deep)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+
+  @media(max-width:640px){
+    .tl-row{grid-template-columns:70px 14px 1fr;gap:0 10px}
+    .tl-date{font-size:10.5px}
+    .chip{margin-left:0}
+    .meet-table th:nth-child(4),.meet-table td:nth-child(4){display:none}
+  }
+
+:root{color-scheme:light} section{padding:38px 0 10px;scroll-margin-top:40px}
+.src a{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.tl-track{font-size:11px} .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bk{font:600 12px var(--mono);color:var(--ink-soft);background:none;border:1px dashed #8d8976;padding:5px 9px;cursor:pointer;position:relative;white-space:nowrap}
+button.bk::after{content:"";position:absolute;inset:-9px -6px} .bk:focus-visible,.filt button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.after{border-style:solid;border-color:var(--rule);cursor:default}
+.inbook .bk{color:var(--ink);border:1px solid var(--ink)}
+.people .doc-foot{justify-content:space-between;align-items:center}
+.filt{display:flex;margin-top:22px;border:1px solid var(--ink);width:max-content;max-width:100%}
+.filt button{font:600 13px var(--mono);padding:12px 16px;border:0;background:none;color:var(--ink);cursor:pointer} .filt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.country{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;padding-top:40px;scroll-margin-top:40px} .country p{font:600 13px var(--mono);color:var(--ink-soft)} .country h2{font-size:clamp(30px,5vw,42px);line-height:1.1} .country .stamps{margin:0}
+.key{margin-top:12px;font-size:15px;color:var(--ink-soft);max-width:640px} .only .item:not(.inbook){display:none} .tl-body{padding-bottom:12px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.people .doc{margin:0;display:flex;flex-direction:column} .people .doc-main{flex:1}
+@media(max-width:640px){.tl-row{grid-template-columns:84px 14px 1fr}.tl-date{font-size:11.5px}nav .wrap{padding:0}nav a{flex:1;text-align:center;padding:12px 4px}}
+
+.doc-main ul{margin:8px 0 0 18px;font-size:15px} .doc-main li{margin-top:4px}
+</style></head><body>
+<header class="mast"><div class="wrap">
+<div class="routing"><span>FILE&nbsp;<b>BK/02</b></span><span>SERIES&nbsp;<b>BOOK NOTES</b></span><span>COMPILED&nbsp;<b>24.XII.1950+76</b></span></div>
+<h1>The Shortest History of the Soviet Union<br><span class="thin">Sheila Fitzpatrick</span></h1>
+<p class="deck">The timeline, what each leader did, and the main events and people in the book.</p>
+</div></header>
+<nav aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#leaders">Leaders</a><a href="#events">Events</a><a href="#people">People</a></div></nav>
+<main class="wrap">
+<section id="timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row meet"><div class="tl-date">1914–1917</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Revolution</span><p>Defeats in the First World War help bring down the Russian Empire. <span class="src"><a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">Oct 1917</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Revolution</span><p>The Bolsheviks take power, to their own surprise. <span class="src"><a href="https://www.foreignaffairs.com/reviews/shortest-history-soviet-union">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">Nov 1917</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Lenin</span><p>They come second in the Constituent Assembly election with 25% of the vote, behind the Socialist Revolutionaries. <span class="src"><a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">1917–1921</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Revolution</span><p>Civil war against the Whites. The Bolsheviks win most of the old empire. The Baltic provinces and Poland go their own way. <span class="src"><a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">1921</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Lenin</span><p>Famine. Lenin brings in the New Economic Policy, which allows some private trade again. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">Dec 1922</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Revolution</span><p>The Soviet Union is created. <span class="src"><a href="https://residentjudge.com/2022/04/12/the-shortest-history-of-the-soviet-union-by-sheila-fitzpatrick/">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">Jan 1924</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Lenin</span><p>Lenin dies. Stalin and Trotsky lead the fight to succeed him. <span class="src"><a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">By 1928</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Lenin</span><p>Stalin has won. <span class="src"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></span></p></div></div>
+<div class="tl-row sov"><div class="tl-date">From 1928</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Stalin</span><p>Stalin’s “revolution from above”: five-year plans, collective farms and a cultural revolution. <span class="src"><a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></span></p></div></div>
+<div class="tl-row sov"><div class="tl-date">1932–1933</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Stalin</span><p>Famine in Ukraine, southern Russia and Kazakhstan. <span class="src"><a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></span></p></div></div>
+<div class="tl-row sov"><div class="tl-date">1937–1938</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Stalin</span><p>The Great Purges reach army commanders, industrial chiefs and the Politburo. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row sov"><div class="tl-date">23 Aug 1939</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Stalin</span><p>Molotov and Ribbentrop sign the Nazi–Soviet pact, with secret terms dividing Eastern Europe. <span class="src"><a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></span></p></div></div>
+<div class="tl-row sov"><div class="tl-date">Jun 1941</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Stalin</span><p>Germany invades. The whole of society is mobilised for war. <span class="src"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></span></p></div></div>
+<div class="tl-row sov"><div class="tl-date">1945</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Stalin</span><p>Victory. The country is a superpower with a shattered economy, and the Cold War begins. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Mar 1953</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Khrushchev</span><p>Stalin dies. Crowds stampede at his funeral, and his circle takes over as a “collective leadership”. <span class="src"><a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">1954</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Khrushchev</span><p>Crimea is transferred from Russia to Ukraine. <span class="src"><a href="https://residentjudge.com/2022/04/12/the-shortest-history-of-the-soviet-union-by-sheila-fitzpatrick/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Feb 1956</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Khrushchev</span><p>Khrushchev denounces Stalin’s terror in his “secret speech”. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Jun 1962</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Khrushchev</span><p>Troops fire on striking workers. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Oct 1962</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Khrushchev</span><p>The Cuban missile crisis. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Oct 1964</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Brezhnev</span><p>The Politburo removes Khrushchev. Brezhnev, Kosygin and Podgorny take over. <span class="src"><a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">1970s</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Brezhnev</span><p>Military parity with the US. Oil money pays for better welfare. <span class="src"><a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">1979</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Brezhnev</span><p>Soviet troops invade Afghanistan. The book covers this only briefly. <span class="src"><a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">1980</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Brezhnev</span><p>The country looks stable. American experts say it won’t collapse any time soon. <span class="src"><a href="https://residentjudge.com/2022/04/12/the-shortest-history-of-the-soviet-union-by-sheila-fitzpatrick/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">1982–1985</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Gorbachev</span><p>Brezhnev dies. Andropov and then Chernenko lead for a short time. <span class="src"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Mar 1985</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Gorbachev</span><p>Gorbachev becomes leader and starts perestroika and glasnost. <span class="src"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Nov 1989</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Gorbachev</span><p>The Berlin Wall falls, and the Eastern European allies break away. <span class="src"><a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Oct 1990</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Gorbachev</span><p>Germany reunites inside NATO. <span class="src"><a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Aug 1991</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Gorbachev</span><p>A coup against Gorbachev fails. Power shifts to Yeltsin. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row west"><div class="tl-date">Dec 1991</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Gorbachev</span><p>The Soviet Union is dissolved. Russia, Ukraine and Belarus form the Commonwealth of Independent States. <span class="src"><a href="https://residentjudge.com/2022/04/12/the-shortest-history-of-the-soviet-union-by-sheila-fitzpatrick/">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">1990s</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">After the USSR</span><p>Economic crisis and shock privatisation. War over Chechnya’s attempt to secede. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+<div class="tl-row meet"><div class="tl-date">2014</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">After the USSR</span><p>Putin’s Russia annexes Crimea. <span class="src"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></span></p></div></div>
+</div></section>
+
+<section id="leaders"><div class="sec-head"><span class="sec-no">II</span><h2>What each leader did</h2></div><div class="people"><article class="doc meet"><div class="doc-route"><b>1917–1924</b><span class="chip">FOUNDER</span></div><div class="doc-main"><div class="doc-title">Vladimir Lenin</div><ul><li>Led the Bolsheviks to power</li><li>Built a one-party state</li><li>Won the civil war using “war communism”</li><li>Eased economic control with the NEP, but kept political control</li><li>Encouraged national languages and cultures in the republics</li></ul></div><div class="doc-foot"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></div></article>
+<article class="doc sov"><div class="doc-route"><b>1920s–1953</b><span class="chip">DICTATOR</span></div><div class="doc-main"><div class="doc-title">Joseph Stalin</div><ul><li>Outmanoeuvred Trotsky and the rest</li><li>Forced through industrialisation and collective farms</li><li>Oversaw famine, the Great Purges, mass deportations and the Gulag</li><li>Made a pact with Hitler, then led the war that beat him</li><li>Left a superpower facing the Cold War</li></ul></div><div class="doc-foot"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></div></article>
+<article class="doc west"><div class="doc-route"><b>1953–mid-1950s</b><span class="chip">STALIN’S CIRCLE</span></div><div class="doc-main"><div class="doc-title">Collective leadership</div><ul><li>Ruled as a group, with Malenkov, Beria and Molotov at the front</li><li>Began undoing parts of Stalin’s system</li><li>Khrushchev came out on top</li></ul></div><div class="doc-foot"><a href="https://en.wikipedia.org/wiki/Collective_leadership_in_the_Soviet_Union">Background →</a></div></article>
+<article class="doc west"><div class="doc-route"><b>To 1964</b><span class="chip">REFORMER</span></div><div class="doc-main"><div class="doc-title">Nikita Khrushchev</div><ul><li>Denounced Stalin and allowed freer art and writing</li><li>Reformed farming, housing and welfare</li><li>Took the world into the Cuban missile crisis</li><li>Removed for ignoring collective rule</li></ul></div><div class="doc-foot"><a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></div></article>
+<article class="doc west"><div class="doc-route"><b>1964–1982</b><span class="chip">STABILISER</span></div><div class="doc-main"><div class="doc-title">Leonid Brezhnev</div><ul><li>Organised Khrushchev’s removal</li><li>Brought calm, better living standards and more welfare</li><li>Reached military parity with the US</li><li>Let the economy stagnate</li></ul></div><div class="doc-foot"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></div></article>
+<article class="doc west"><div class="doc-route"><b>1982–1984</b><span class="chip">INTERIM</span></div><div class="doc-main"><div class="doc-title">Yuri Andropov</div><ul><li>Largely continued Brezhnev’s course</li><li>The book gives him only a brief mention</li></ul></div><div class="doc-foot"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></div></article>
+<article class="doc west"><div class="doc-route"><b>1984–1985</b><span class="chip">INTERIM</span></div><div class="doc-main"><div class="doc-title">Konstantin Chernenko</div><ul><li>Largely continued Brezhnev’s course</li><li>The book gives him only a brief mention</li></ul></div><div class="doc-foot"><a href="https://hezzashottakes.substack.com/p/thoughts-on-the-shortest-history">Review →</a></div></article>
+<article class="doc west"><div class="doc-route"><b>1985–1991</b><span class="chip">LAST LEADER</span></div><div class="doc-main"><div class="doc-title">Mikhail Gorbachev</div><ul><li>Launched perestroika (restructuring) and glasnost (openness)</li><li>Put political reform ahead of economic reform</li><li>Improved relations with the US and lost the Eastern bloc</li><li>Survived a coup but lost power to Yeltsin</li></ul></div><div class="doc-foot"><a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></div></article>
+</div></section>
+
+<section id="events"><div class="sec-head"><span class="sec-no">III</span><h2>Main events</h2></div><ul class="arch-list"><li><div class="arch-name">The 1917 revolution</div><p>Meant to set off revolution across Europe. It didn’t, and the Bolsheviks were left running Russia alone. <a href="https://residentjudge.com/2022/04/12/the-shortest-history-of-the-soviet-union-by-sheila-fitzpatrick/">Review →</a></p></li>
+<li><div class="arch-name">Stalin’s economic revolution</div><p>A planned leap into heavy industry, paid for by the countryside. It built a modern state and brought mass famine. <a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></p></li>
+<li><div class="arch-name">The Great Purges</div><p>Terror turned on the Communist elite itself, as well as groups suspected of foreign loyalties, such as Germans, Poles and Finns. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">The Second World War</div><p>Moscow used patriotism and even religion to unite the country. Victory made it a superpower. <a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></p></li>
+<li><div class="arch-name">The secret speech</div><p>Khrushchev’s attack on Stalin opened the way to franker writing and art. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">The collapse</div><p>Reform weakened the party’s grip, the republics pulled away, and the Union was gone within seven years. <a href="https://www.foreignaffairs.com/reviews/shortest-history-soviet-union">Review →</a></p></li>
+</ul></section>
+
+<section id="people"><div class="sec-head"><span class="sec-no">IV</span><h2>Other key people</h2></div><ul class="arch-list"><li><div class="arch-name">Nicholas II</div><p>The last tsar. His fall led to the Provisional Government, which the Bolsheviks overthrew. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">Leon Trotsky</div><p>Stalin’s main rival. He underestimated Stalin until it was too late. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">Nadezhda Krupskaya</div><p>Lenin’s wife, a teacher and education thinker who worked on schools, literacy and libraries. <a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></p></li>
+<li><div class="arch-name">Nestor Makhno</div><p>Led a Ukrainian peasant army that fought both the Bolsheviks and the Whites. <a href="https://www.goodreads.com/en/book/show/59679063">Review →</a></p></li>
+<li><div class="arch-name">Vyacheslav Molotov</div><p>Foreign minister who signed the 1939 pact with Nazi Germany. <a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></p></li>
+<li><div class="arch-name">Aleksei Kosygin</div><p>Headed the government under Brezhnev and pushed economic reform. His influence faded along with it. <a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></p></li>
+<li><div class="arch-name">Nikolai Podgorny</div><p>The third man in the 1964 leadership, and formal head of state. <a href="https://www.jstor.org/stable/10.7312/fitz20716">Book page →</a></p></li>
+<li><div class="arch-name">Boris Yeltsin</div><p>Gorbachev’s rival, who came out on top after the 1991 coup. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">Deng Xiaoping</div><p>China’s leader. He called Gorbachev an “idiot” for putting political reform first. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">Vladimir Putin</div><p>A product of the Soviet system who now leads Russia. The book ends with his rule. <a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></p></li>
+</ul></section>
+
+<section id="view"><div class="sec-head"><span class="sec-no">V</span><h2>Fitzpatrick’s view</h2></div><ul class="arch-list"><li><div class="arch-name">Chance over fate</div><p>Accidents and surprises drove Soviet history. Neither its birth nor its collapse was inevitable. <a href="https://www.foreignaffairs.com/reviews/shortest-history-soviet-union">Review →</a></p></li>
+<li><div class="arch-name">The 1932–33 famine</div><p>She doesn’t think Stalin targeted Ukrainians for their nationality. Others strongly disagree. See the <a href="holodomor-primary-sources.html">Holodomor file</a>. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+<li><div class="arch-name">Could it have survived?</div><p>If Gorbachev had resigned after the coup and let Yeltsin succeed him, the Union might not have broken up so completely. <a href="https://www.asiainglobalaffairs.in/dialogue/book-review-3/">Review →</a></p></li>
+</ul></section>
+
+<div class="note"><b>About these notes</b> — Topics come from the publisher’s chapter openings and from reviews of the book, not the full text. Some exact dates, and the names in the collective leadership card, were filled in from general history.</div>
+</main>
+<footer><div class="wrap"><div>Compiled with Claude · sources as linked</div><div>2026 · <b>gnutmi</b> · hosted on GitHub&nbsp;Pages</div></div></footer>
+</body></html>
