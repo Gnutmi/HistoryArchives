@@ -148,13 +148,26 @@ button.bk::after{content:"";position:absolute;inset:-9px -6px} .bk:focus-visible
 @media(max-width:640px){.tl-row{grid-template-columns:84px 14px 1fr}.tl-date{font-size:11.5px}nav .wrap{padding:0}nav a{flex:1;text-align:center;padding:12px 4px}}
 
 .doc-main ul{margin:8px 0 0 18px;font-size:15px} .doc-main li{margin-top:4px}
+
+/* Trail at the top of the page: Home > book > section */
+.crumb{position:sticky;top:0;z-index:60;background:#22241f;color:#e9e7dd;font:500 12.5px/38px 'IBM Plex Mono',monospace;height:38px}
+.crumb div{max-width:920px;margin:0 auto;padding:0 22px;display:flex;white-space:nowrap}
+.crumb a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px;flex:none}
+.crumb a:hover,.crumb a:focus-visible{text-decoration-color:currentColor}
+.crumb a+a::before,.crumb span::before{content:"›";display:inline-block;padding:0 8px;opacity:.7}
+.crumb .bookname,.crumb span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.crumb span{flex-shrink:0}
+@media(max-width:640px){.crumb{font-size:12px} .crumb a+a::before,.crumb span::before{padding:0 5px}}
+nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-top:70px}
 </style></head><body>
+<div class="crumb" role="navigation" aria-label="Where you are"><div><a href="index.html">Home</a><a class="bookname" href="#top">The Shortest History of the Soviet Union</a><span id="here" hidden></span></div></div>
+
 <header class="mast"><div class="wrap">
 <div class="routing"><span>FILE&nbsp;<b>BK/02</b></span><span>SERIES&nbsp;<b>BOOK NOTES</b></span><span>COMPILED&nbsp;<b>24.XII.1950+76</b></span></div>
 <h1>The Shortest History of the Soviet Union<br><span class="thin">Sheila Fitzpatrick</span></h1>
 <p class="deck">The timeline, what each leader did, and the main events and people in the book.</p>
 </div></header>
-<nav aria-label="Sections"><div class="wrap"><a href="index.html" aria-label="Main page">← Main</a><a href="#timeline">Timeline</a><a href="#leaders">Leaders</a><a href="#events">Events</a><a href="#people">People</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#leaders">Leaders</a><a href="#events">Events</a><a href="#people">People</a></div></nav>
 <main class="wrap">
 <section id="timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row meet"><div class="tl-date">1914–1917</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Revolution</span><p>Defeats in the First World War help bring down the Russian Empire. <span class="src"><a href="https://www.academia.edu/126718049/Sheila_Fitzpatrick_The_Shortest_History_of_the_Soviet_Union_2022">Review →</a></span></p></div></div>
 <div class="tl-row meet"><div class="tl-date">Oct 1917</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><span class="tl-track">Revolution</span><p>The Bolsheviks take power, to their own surprise. <span class="src"><a href="https://www.foreignaffairs.com/reviews/shortest-history-soviet-union">Review →</a></span></p></div></div>
@@ -227,4 +240,11 @@ button.bk::after{content:"";position:absolute;inset:-9px -6px} .bk:focus-visible
 <div class="note"><b>About these notes</b> — Topics come from the publisher’s chapter openings and from reviews of the book, not the full text. Some exact dates, and the names in the collective leadership card, were filled in from general history.</div>
 </main>
 <footer><div class="wrap"><div>Compiled with Claude · sources as linked</div><div>2026 · <b>gnutmi</b> · hosted on GitHub&nbsp;Pages</div></div></footer>
+<script>{
+// Fill in the last step of the trail with the section being read
+const here=document.getElementById('here'),L=[...document.querySelectorAll('nav a')];let t=0;
+const see=()=>{const a=L.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=150).pop();
+  here.hidden=!a;here.textContent=a?a.textContent.replace(/^[IVX]+\. /,''):''};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;see()})},{passive:true});see();
+}</script>
 </body></html>

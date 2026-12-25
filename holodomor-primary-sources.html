@@ -67,8 +67,6 @@
   nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
   nav.toc a:hover,nav.toc a:focus-visible{color:var(--stamp);border-color:var(--stamp)}
 
-  .home{position:sticky;top:0;z-index:50;display:block;background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;padding:11px max(24px,calc(50% - 416px))}
-  .home:hover,.home:focus-visible{text-decoration:underline}
 
   /* ---------- sections ---------- */
   section{padding:52px 0 8px}
@@ -159,10 +157,21 @@
     .doc{padding:18px 16px 16px}
     header{padding:44px 0 30px}
   }
+
+/* Trail at the top of the page: Home > book > section */
+.crumb{position:sticky;top:0;z-index:60;background:#20242B;color:#E8E9E3;font:500 12.5px/38px 'IBM Plex Mono',monospace;height:38px}
+.crumb div{max-width:880px;margin:0 auto;padding:0 24px;display:flex;white-space:nowrap}
+.crumb a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px;flex:none}
+.crumb a:hover,.crumb a:focus-visible{text-decoration-color:currentColor}
+.crumb a+a::before,.crumb span::before{content:"›";display:inline-block;padding:0 8px;opacity:.7}
+.crumb .bookname,.crumb span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.crumb span{flex-shrink:1}
+@media(max-width:640px){.crumb{font-size:12px} .crumb a+a::before,.crumb span::before{padding:0 5px}}
+section{scroll-margin-top:20px}
 </style>
 </head>
 <body>
-<a class="home" href="index.html">← Main page</a>
+<div class="crumb" role="navigation" aria-label="Where you are"><div><a href="index.html">Home</a><a class="bookname" href="#top">The Holodomor</a><span id="here" hidden></span></div></div>
 
 <header>
   <div class="wrap">
@@ -524,5 +533,12 @@
   </div>
 </footer>
 
+<script>{
+// Fill in the last step of the trail with the section being read
+const here=document.getElementById('here'),L=[...document.querySelectorAll('nav.toc a')];let t=0;
+const see=()=>{const a=L.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=110).pop();
+  here.hidden=!a;here.textContent=a?a.textContent.replace(/^[IVX]+\. /,''):''};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;see()})},{passive:true});see();
+}</script>
 </body>
 </html>
