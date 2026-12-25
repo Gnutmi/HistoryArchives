@@ -153,7 +153,21 @@ nav i{font-style:normal} nav a[aria-current]{background:var(--paper);color:var(-
 #nav-sections{border-top:1px solid rgba(255,255,255,.18)}
 @media(max-width:640px){nav .wrap{flex-wrap:nowrap} nav i{display:none} nav a{font-size:11.5px;letter-spacing:0;padding:13px 2px;border-right-color:rgba(255,255,255,.18)} section{scroll-margin-top:76px}
 .tl-row{grid-template-columns:84px 14px minmax(0,1fr)} .top{flex-wrap:wrap;gap:4px 8px}}
+
+/* Trail at the top of the page: Home > book > section */
+.crumb{position:sticky;top:0;z-index:60;background:#22241f;color:#e9e7dd;font:500 12.5px/38px 'IBM Plex Mono',monospace;height:38px}
+.crumb div{max-width:920px;margin:0 auto;padding:0 22px;display:flex;white-space:nowrap}
+.crumb a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:4px;flex:none}
+.crumb a:hover,.crumb a:focus-visible{text-decoration-color:currentColor}
+.crumb a+a::before,.crumb span::before{content:"›";display:inline-block;padding:0 8px;opacity:.7}
+.crumb .bookname,.crumb span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.crumb span{flex-shrink:0}
+@media(max-width:640px){.crumb{font-size:12px} .crumb a+a::before,.crumb span::before{padding:0 5px}}
+nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-top:106px} .country{scroll-margin-top:98px}
+@media(max-width:640px){nav a{padding:10px 2px} section{scroll-margin-top:106px}}
 </style></head><body>
+<div class="crumb" role="navigation" aria-label="Where you are"><div><a href="index.html">Home</a><a class="bookname" href="#top">Sovietistan</a><a id="here-country" hidden></a><span id="here" hidden></span></div></div>
+
 <header class="mast"><div class="wrap">
 <div class="routing"><span>FILE&nbsp;<b>BK/01</b></span><span>SERIES&nbsp;<b>BOOK NOTES</b></span><span>COMPILED&nbsp;<b>24.XII.1950+76</b></span></div>
 <h1>Sovietistan<br><span class="thin">Erika Fatland</span></h1>
@@ -161,7 +175,7 @@ nav i{font-style:normal} nav a[aria-current]{background:var(--paper);color:var(-
 <div class="filt"><button id="f-all" aria-pressed="true">Everything</button><button id="f-book" aria-pressed="false">In the book (<span id="n"></span>)</button></div>
 <p class="key">“In the book” entries were checked against its preview and reviews. Tap Mark to add anything else you remember reading. Your marks stay on this device.</p>
 </div></header>
-<nav aria-label="Page menu"><div class="wrap" id="nav-countries"><a href="index.html" aria-label="Main page">← Main</a><a href="#turkmenistan">Turkmen<i>istan</i></a><a href="#kazakhstan">Kazakh<i>stan</i></a><a href="#tajikistan">Tajik<i>istan</i></a><a href="#kyrgyzstan">Kyrgyz<i>stan</i></a><a href="#uzbekistan">Uzbek<i>istan</i></a></div>
+<nav aria-label="Page menu"><div class="wrap" id="nav-countries"><a href="#turkmenistan">Turkmen<i>istan</i></a><a href="#kazakhstan">Kazakh<i>stan</i></a><a href="#tajikistan">Tajik<i>istan</i></a><a href="#kyrgyzstan">Kyrgyz<i>stan</i></a><a href="#uzbekistan">Uzbek<i>istan</i></a></div>
 <div class="wrap" id="nav-sections"><a href="#timeline">Timeline</a><a href="#people">People</a><a href="#terms">Terms</a><a href="#disputed">Disputed</a></div></nav>
 <main class="wrap">
 <div class="country" id="turkmenistan"><div><p>Country 1 of 5</p><h2>Turkmenistan</h2></div><div class="stamps"><span class="stamp sov">ТУРКМЕНСКАЯ ССР</span><span class="stamp west">TÜRKMENISTAN</span></div></div>
@@ -434,11 +448,15 @@ fill();
 // The menu's second row follows the country being read, and both rows show where you are
 const NS=$('nav-sections'),CS=[...document.querySelectorAll('.country')];let cur=null;
 const where=()=>{
-  const y=document.querySelector('nav').offsetHeight+60,at=a=>a.filter(e=>e.offsetParent&&e.getBoundingClientRect().top<=y).pop();
+  const y=document.querySelector('nav').offsetHeight+98,at=a=>a.filter(e=>e.offsetParent&&e.getBoundingClientRect().top<=y).pop();
   const c=at(CS),shown=c||CS[0],pre=shown===CS[0]?'':shown.dataset.k+'-';
   if(shown!==cur){cur=shown;NS.innerHTML=[['timeline','Timeline'],['people','People'],['terms','Terms'],['disputed','Disputed'],['book','Book']].filter(([i])=>$(pre+i)).map(([i,t])=>`<a href="#${pre+i}">${t}</a>`).join('')}
   const links=[...NS.children];links.forEach(a=>a.hidden=!$(a.hash.slice(1)).offsetParent);
   const s=c&&at(links.map(a=>$(a.hash.slice(1))));
+  // the trail at the top: Home > Sovietistan > country > section
+  const hc=$('here-country'),h=$('here');hc.hidden=!c;h.hidden=!s;
+  if(c){hc.href='#'+c.id;hc.textContent=c.querySelector('h2').textContent}
+  if(s)h.textContent=links.find(a=>a.hash==='#'+s.id).textContent;
   document.querySelectorAll('nav a').forEach(a=>{const on=c&&a.hash==='#'+c.id||s&&a.hash==='#'+s.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;where()})},{passive:true});addEventListener('resize',where);
 $('f-all').onclick=()=>f(false);$('f-book').onclick=()=>f(true);count();where();
