@@ -147,10 +147,12 @@ button.bk::after{content:"";position:absolute;inset:-9px -6px} .bk:focus-visible
 .people .doc{margin:0;display:flex;flex-direction:column} .people .doc-main{flex:1}
 @media(max-width:640px){.tl-row{grid-template-columns:84px 14px 1fr}.tl-date{font-size:11.5px}nav .wrap{padding:0}nav a{flex:1;text-align:center;padding:12px 4px}}
 .country~.country{margin-top:56px;border-top:3px double var(--ink)}
-.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px} .jump a{font:600 13px var(--mono);color:var(--ink-soft);text-underline-offset:4px;padding:6px 0}
 .only .frombook{display:none}
-section,.country{scroll-margin-top:44px}
-@media(max-width:640px){nav a{flex:1 0 auto;padding:10px 8px;letter-spacing:.04em}section,.country{scroll-margin-top:80px}}
+section{scroll-margin-top:72px} .country{scroll-margin-top:66px}
+nav i{font-style:normal} nav a[aria-current]{background:var(--paper);color:var(--ink);font-weight:600}
+#nav-sections{border-top:1px solid rgba(255,255,255,.18)}
+@media(max-width:640px){nav .wrap{flex-wrap:nowrap} nav i{display:none} nav a{font-size:11.5px;letter-spacing:0;padding:13px 2px;border-right-color:rgba(255,255,255,.18)} section{scroll-margin-top:76px}
+.tl-row{grid-template-columns:84px 14px minmax(0,1fr)} .top{flex-wrap:wrap;gap:4px 8px}}
 </style></head><body>
 <header class="mast"><div class="wrap">
 <div class="routing"><span>FILE&nbsp;<b>BK/01</b></span><span>SERIES&nbsp;<b>BOOK NOTES</b></span><span>COMPILED&nbsp;<b>24.XII.1950+76</b></span></div>
@@ -159,10 +161,10 @@ section,.country{scroll-margin-top:44px}
 <div class="filt"><button id="f-all" aria-pressed="true">Everything</button><button id="f-book" aria-pressed="false">In the book (<span id="n"></span>)</button></div>
 <p class="key">“In the book” entries were checked against its preview and reviews. Tap Mark to add anything else you remember reading. Your marks stay on this device.</p>
 </div></header>
-<nav aria-label="Countries"><div class="wrap"><a href="#turkmenistan">Turkmenistan</a><a href="#kazakhstan">Kazakhstan</a><a href="#tajikistan">Tajikistan</a><a href="#kyrgyzstan">Kyrgyzstan</a><a href="#uzbekistan">Uzbekistan</a></div></nav>
+<nav aria-label="Page menu"><div class="wrap" id="nav-countries"><a href="index.html" aria-label="Main page">← Main</a><a href="#turkmenistan">Turkmen<i>istan</i></a><a href="#kazakhstan">Kazakh<i>stan</i></a><a href="#tajikistan">Tajik<i>istan</i></a><a href="#kyrgyzstan">Kyrgyz<i>stan</i></a><a href="#uzbekistan">Uzbek<i>istan</i></a></div>
+<div class="wrap" id="nav-sections"><a href="#timeline">Timeline</a><a href="#people">People</a><a href="#terms">Terms</a><a href="#disputed">Disputed</a></div></nav>
 <main class="wrap">
 <div class="country" id="turkmenistan"><div><p>Country 1 of 5</p><h2>Turkmenistan</h2></div><div class="stamps"><span class="stamp sov">ТУРКМЕНСКАЯ ССР</span><span class="stamp west">TÜRKMENISTAN</span></div></div>
-<p class="jump"><a href="#timeline">Timeline</a><a href="#people">People</a><a href="#terms">Terms</a><a href="#disputed">Disputed</a></p>
 <section id="timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">1118–1157</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-1118-1157" aria-pressed="false">Mark</button></div><p>Sultan Sanjar rules the Great Seljuk Empire from Merv, then one of the largest cities in the world. <span class="src"><a href="https://en.wikipedia.org/wiki/Tomb_of_Ahmad_Sanjar">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">1221</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-1221" aria-pressed="false">Mark</button></div><p>The Mongols destroy Merv and Kunya-Urgench, the two great cities of the region. <span class="src"><a href="https://www.ucl.ac.uk/archaeology/research/merv/merv">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">1372–1388</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-1372-1388" aria-pressed="false">Mark</button></div><p>Timur’s campaigns wreck the rebuilt Kunya-Urgench. It never recovers. <span class="src"><a href="https://whc.unesco.org/document/152014">Source →</a></span></p></div></div>
@@ -218,8 +220,7 @@ section,.country{scroll-margin-top:44px}
 </ul></section>
 
 
-<div class="country" id="kazakhstan"><div><p>Country 2 of 5</p><h2>Kazakhstan</h2></div><div class="stamps"><span class="stamp sov">КАЗАХСКАЯ ССР</span><span class="stamp west">ҚАЗАҚСТАН</span></div></div>
-<p class="jump"><a href="#kz-timeline">Timeline</a><a href="#kz-people">People</a><a href="#kz-terms">Terms</a><a href="#kz-disputed">Disputed</a><a href="#kz-book">From the book</a></p>
+<div class="country" id="kazakhstan" data-k="kz"><div><p>Country 2 of 5</p><h2>Kazakhstan</h2></div><div class="stamps"><span class="stamp sov">КАЗАХСКАЯ ССР</span><span class="stamp west">ҚАЗАҚСТАН</span></div></div>
 <section id="kz-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">c. 1465</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-kz-c-1465" aria-pressed="false">Mark</button></div><p>Kerei and Janibek break away and found the Kazakh Khanate. The exact date is argued over. <span class="src"><a href="https://en.wikipedia.org/wiki/Kazakh_Khanate">Source →</a></span></p></div></div>
 <div class="tl-row item sov "><div class="tl-date">1731</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-kz-1731" aria-pressed="false">Mark</button></div><p>Abul Khair, khan of the Junior Zhuz, swears loyalty to Russia in return for help against the Dzungars. <span class="src"><a href="https://en.wikipedia.org/wiki/Abul_Khair_Khan">Source →</a></span></p></div></div>
 <div class="tl-row item sov "><div class="tl-date">1837–1847</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-kz-1837-1847" aria-pressed="false">Mark</button></div><p>Kenesary Khan leads the last great Kazakh revolt against Russia. He is killed fighting the Kyrgyz. <span class="src"><a href="https://en.wikipedia.org/wiki/Kenesary_Khan">Source →</a></span></p></div></div>
@@ -268,8 +269,7 @@ section,.country{scroll-margin-top:44px}
 
 <section class="frombook" id="kz-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
 
-<div class="country" id="tajikistan"><div><p>Country 3 of 5</p><h2>Tajikistan</h2></div><div class="stamps"><span class="stamp sov">ТАДЖИКСКАЯ ССР</span><span class="stamp west">ТОҶИКИСТОН</span></div></div>
-<p class="jump"><a href="#tj-timeline">Timeline</a><a href="#tj-people">People</a><a href="#tj-terms">Terms</a><a href="#tj-disputed">Disputed</a><a href="#tj-book">From the book</a></p>
+<div class="country" id="tajikistan" data-k="tj"><div><p>Country 3 of 5</p><h2>Tajikistan</h2></div><div class="stamps"><span class="stamp sov">ТАДЖИКСКАЯ ССР</span><span class="stamp west">ТОҶИКИСТОН</span></div></div>
 <section id="tj-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">722</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-tj-722" aria-pressed="false">Mark</button></div><p>Arab armies defeat Devashtich, the Sogdian ruler of Panjikent, and execute him. <span class="src"><a href="https://en.wikipedia.org/wiki/Devashtich">Source →</a></span></p></div></div>
 <div class="tl-row item meet inbook"><div class="tl-date">8th century</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-tj-8th-century" aria-pressed="true">In the book</button></div><p>Sogdians flee the Arab conquest into the Yaghnob valley. The Yaghnobis are their descendants. <span class="src"><a href="https://en.wikipedia.org/wiki/Yaghnobi_people">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">819–999</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-tj-819-999" aria-pressed="false">Mark</button></div><p>The Samanids rule from Samarkand and then Bukhara. Tajikistan now treats them as the first Tajik state. <span class="src"><a href="https://en.wikipedia.org/wiki/Samanid_Empire">Source →</a></span></p></div></div>
@@ -319,8 +319,7 @@ section,.country{scroll-margin-top:44px}
 
 <section class="frombook" id="tj-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
 
-<div class="country" id="kyrgyzstan"><div><p>Country 4 of 5</p><h2>Kyrgyzstan</h2></div><div class="stamps"><span class="stamp sov">КИРГИЗСКАЯ ССР</span><span class="stamp west">КЫРГЫЗСТАН</span></div></div>
-<p class="jump"><a href="#kg-timeline">Timeline</a><a href="#kg-people">People</a><a href="#kg-terms">Terms</a><a href="#kg-disputed">Disputed</a><a href="#kg-book">From the book</a></p>
+<div class="country" id="kyrgyzstan" data-k="kg"><div><p>Country 4 of 5</p><h2>Kyrgyzstan</h2></div><div class="stamps"><span class="stamp sov">КИРГИЗСКАЯ ССР</span><span class="stamp west">КЫРГЫЗСТАН</span></div></div>
 <section id="kg-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">840</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-kg-840" aria-pressed="false">Mark</button></div><p>The early Kyrgyz defeat the Uyghur empire and reach the height of their power. <span class="src"><a href="https://en.wikipedia.org/wiki/History_of_Kyrgyzstan">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">Early 1800s</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-kg-early-1800s" aria-pressed="false">Mark</button></div><p>The Khanate of Kokand takes control of the Kyrgyz lands. <span class="src"><a href="https://en.wikipedia.org/wiki/History_of_Kyrgyzstan">Source →</a></span></p></div></div>
 <div class="tl-row item sov "><div class="tl-date">1876</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Russian &amp; Soviet rule</span><button class="bk" id="m-kg-1876" aria-pressed="false">Mark</button></div><p>Russia annexes the region. Kurmanjan Datka persuades the Kyrgyz of the Alai to accept it. <span class="src"><a href="https://en.wikipedia.org/wiki/Kurmanjan_Datka">Source →</a></span></p></div></div>
@@ -366,8 +365,7 @@ section,.country{scroll-margin-top:44px}
 
 <section class="frombook" id="kg-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
 
-<div class="country" id="uzbekistan"><div><p>Country 5 of 5</p><h2>Uzbekistan</h2></div><div class="stamps"><span class="stamp sov">УЗБЕКСКАЯ ССР</span><span class="stamp west">OʻZBEKISTON</span></div></div>
-<p class="jump"><a href="#uz-timeline">Timeline</a><a href="#uz-people">People</a><a href="#uz-terms">Terms</a><a href="#uz-disputed">Disputed</a><a href="#uz-book">From the book</a></p>
+<div class="country" id="uzbekistan" data-k="uz"><div><p>Country 5 of 5</p><h2>Uzbekistan</h2></div><div class="stamps"><span class="stamp sov">УЗБЕКСКАЯ ССР</span><span class="stamp west">OʻZBEKISTON</span></div></div>
 <section id="uz-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet inbook"><div class="tl-date">c. 1370–1405</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-uz-c-1370-1405" aria-pressed="true">In the book</button></div><p>Timur, or Tamerlane, builds an empire from Samarkand. His campaigns kill huge numbers of people. <span class="src"><a href="https://en.wikipedia.org/wiki/Timur">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">1420s</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-uz-1420s" aria-pressed="false">Mark</button></div><p>His grandson Ulugh Beg builds a great observatory in Samarkand. His own son has him killed in 1449. <span class="src"><a href="https://en.wikipedia.org/wiki/Ulugh_Beg">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">17 Jun 1842</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-uz-17-jun-1842" aria-pressed="false">Mark</button></div><p>The emir of Bukhara beheads two British officers, Charles Stoddart and Arthur Conolly. <span class="src"><a href="https://en.wikipedia.org/wiki/The_Great_Game">Source →</a></span></p></div></div>
@@ -426,13 +424,23 @@ const set=(b,on)=>{b.closest('.item').classList.toggle('inbook',on);b.setAttribu
 document.querySelectorAll('button.bk').forEach(b=>{
   if(b.id in m)set(b,m[b.id]);
   b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(b,on);m[b.id]=on;try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}count();fill()}});
-const f=o=>{document.body.classList.toggle('only',o);$('f-book').setAttribute('aria-pressed',o);$('f-all').setAttribute('aria-pressed',!o)};
+const f=o=>{document.body.classList.toggle('only',o);$('f-book').setAttribute('aria-pressed',o);$('f-all').setAttribute('aria-pressed',!o);where()};
 // "From the book" sections: copies of the timeline events marked as in the book
 const fill=()=>document.querySelectorAll('.frombook').forEach(s=>{
   const box=s.querySelector('.tl');box.textContent='';
   document.querySelectorAll('#'+s.id.replace('book','timeline')+' .tl-row.inbook').forEach(r=>{
     const c=r.cloneNode(true);c.classList.remove('item','inbook');c.querySelector('.bk').remove();box.append(c)})});
 fill();
-$('f-all').onclick=()=>f(false);$('f-book').onclick=()=>f(true);count();
+// The menu's second row follows the country being read, and both rows show where you are
+const NS=$('nav-sections'),CS=[...document.querySelectorAll('.country')];let cur=null;
+const where=()=>{
+  const y=document.querySelector('nav').offsetHeight+60,at=a=>a.filter(e=>e.offsetParent&&e.getBoundingClientRect().top<=y).pop();
+  const c=at(CS),shown=c||CS[0],pre=shown===CS[0]?'':shown.dataset.k+'-';
+  if(shown!==cur){cur=shown;NS.innerHTML=[['timeline','Timeline'],['people','People'],['terms','Terms'],['disputed','Disputed'],['book','Book']].filter(([i])=>$(pre+i)).map(([i,t])=>`<a href="#${pre+i}">${t}</a>`).join('')}
+  const links=[...NS.children];links.forEach(a=>a.hidden=!$(a.hash.slice(1)).offsetParent);
+  const s=c&&at(links.map(a=>$(a.hash.slice(1))));
+  document.querySelectorAll('nav a').forEach(a=>{const on=c&&a.hash==='#'+c.id||s&&a.hash==='#'+s.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;where()})},{passive:true});addEventListener('resize',where);
+$('f-all').onclick=()=>f(false);$('f-book').onclick=()=>f(true);count();where();
 }</script>
 </body></html>
