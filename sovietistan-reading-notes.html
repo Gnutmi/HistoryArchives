@@ -147,12 +147,11 @@ button.bk::after{content:"";position:absolute;inset:-9px -6px} .bk:focus-visible
 .people .doc{margin:0;display:flex;flex-direction:column} .people .doc-main{flex:1}
 @media(max-width:640px){.tl-row{grid-template-columns:84px 14px 1fr}.tl-date{font-size:11.5px}nav .wrap{padding:0}nav a{flex:1;text-align:center;padding:12px 4px}}
 .country~.country{margin-top:56px;border-top:3px double var(--ink)}
-.only .frombook{display:none}
 section{scroll-margin-top:72px} .country{scroll-margin-top:66px}
 nav i{font-style:normal} nav a[aria-current]{background:var(--paper);color:var(--ink);font-weight:600}
 #nav-sections{border-top:1px solid rgba(255,255,255,.18)}
 @media(max-width:640px){nav .wrap{flex-wrap:nowrap} nav i{display:none} nav a{font-size:11.5px;letter-spacing:0;padding:13px 2px;border-right-color:rgba(255,255,255,.18)} section{scroll-margin-top:76px}
-.tl-row{grid-template-columns:84px 14px minmax(0,1fr)} .top{flex-wrap:wrap;gap:4px 8px}}
+.tl-row{grid-template-columns:84px 14px minmax(0,1fr)} .tl-track{letter-spacing:.03em} .top{gap:6px} .bk{font-size:11px;padding:5px 7px}}
 
 /* Trail at the top of the page: Home > book > section */
 .crumb{position:sticky;top:0;z-index:60;background:#22241f;color:#e9e7dd;font:500 12.5px/38px 'IBM Plex Mono',monospace;height:38px}
@@ -165,6 +164,7 @@ nav i{font-style:normal} nav a[aria-current]{background:var(--paper);color:var(-
 @media(max-width:640px){.crumb{font-size:12px} .crumb a+a::before,.crumb span::before{padding:0 5px}}
 nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-top:106px} .country{scroll-margin-top:98px}
 @media(max-width:640px){nav a{padding:10px 2px} section{scroll-margin-top:106px}}
+section .filt{margin-top:16px} section .filt button{font-size:12.5px;padding:10px 14px}
 </style></head><body>
 <div class="crumb" role="navigation" aria-label="Where you are"><div><a href="index.html">Home</a><a class="bookname" href="#top">Sovietistan</a><a id="here-country" hidden></a><span id="here" hidden></span></div></div>
 
@@ -281,8 +281,6 @@ nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-t
 <li><div class="arch-name">Zhanaozen, 2011</div><p>Officials said rioters were to blame. Opposition sources put the dead in the dozens. <a href="https://en.wikipedia.org/wiki/Zhanaozen_massacre">Source →</a></p></li>
 </ul></section>
 
-<section class="frombook" id="kz-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
-
 <div class="country" id="tajikistan" data-k="tj"><div><p>Country 3 of 5</p><h2>Tajikistan</h2></div><div class="stamps"><span class="stamp sov">ТАДЖИКСКАЯ ССР</span><span class="stamp west">ТОҶИКИСТОН</span></div></div>
 <section id="tj-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">722</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-tj-722" aria-pressed="false">Mark</button></div><p>Arab armies defeat Devashtich, the Sogdian ruler of Panjikent, and execute him. <span class="src"><a href="https://en.wikipedia.org/wiki/Devashtich">Source →</a></span></p></div></div>
 <div class="tl-row item meet inbook"><div class="tl-date">8th century</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-tj-8th-century" aria-pressed="true">In the book</button></div><p>Sogdians flee the Arab conquest into the Yaghnob valley. The Yaghnobis are their descendants. <span class="src"><a href="https://en.wikipedia.org/wiki/Yaghnobi_people">Source →</a></span></p></div></div>
@@ -331,8 +329,6 @@ nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-t
 <li><div class="arch-name">The Samanids</div><p>The government presents them as Tajik. Scholars point out that they belonged to a wider Persian-speaking world. <a href="https://en.wikipedia.org/wiki/Samanid_Empire">Source →</a></p></li>
 </ul></section>
 
-<section class="frombook" id="tj-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
-
 <div class="country" id="kyrgyzstan" data-k="kg"><div><p>Country 4 of 5</p><h2>Kyrgyzstan</h2></div><div class="stamps"><span class="stamp sov">КИРГИЗСКАЯ ССР</span><span class="stamp west">КЫРГЫЗСТАН</span></div></div>
 <section id="kg-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet "><div class="tl-date">840</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-kg-840" aria-pressed="false">Mark</button></div><p>The early Kyrgyz defeat the Uyghur empire and reach the height of their power. <span class="src"><a href="https://en.wikipedia.org/wiki/History_of_Kyrgyzstan">Source →</a></span></p></div></div>
 <div class="tl-row item meet "><div class="tl-date">Early 1800s</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-kg-early-1800s" aria-pressed="false">Mark</button></div><p>The Khanate of Kokand takes control of the Kyrgyz lands. <span class="src"><a href="https://en.wikipedia.org/wiki/History_of_Kyrgyzstan">Source →</a></span></p></div></div>
@@ -376,8 +372,6 @@ nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-t
 <li><div class="arch-name">Osh, 2010</div><p>The official count is 426 dead. Unofficial ones pass 2,000. An international inquiry said some attacks on Uzbek districts could be crimes against humanity. The government rejected that. <a href="https://en.wikipedia.org/wiki/2010_South_Kyrgyzstan_ethnic_clashes">Source →</a></p></li>
 <li><div class="arch-name">The Mennonites</div><p>The book’s blurb says they came about 200 years ago. The first of them arrived in 1882. <a href="https://jpohl.blogspot.com/2008/06/mennonites-in-kyrgyzstan-tsarist-times.html">Source →</a></p></li>
 </ul></section>
-
-<section class="frombook" id="kg-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
 
 <div class="country" id="uzbekistan" data-k="uz"><div><p>Country 5 of 5</p><h2>Uzbekistan</h2></div><div class="stamps"><span class="stamp sov">УЗБЕКСКАЯ ССР</span><span class="stamp west">OʻZBEKISTON</span></div></div>
 <section id="uz-timeline"><div class="sec-head"><span class="sec-no">I</span><h2>Timeline</h2></div><div class="tl" style="margin-top:20px"><div class="tl-row item meet inbook"><div class="tl-date">c. 1370–1405</div><div class="tl-spine"><span class="tl-dot"></span></div><div class="tl-body"><div class="top"><span class="tl-track">Before Russia</span><button class="bk" id="m-uz-c-1370-1405" aria-pressed="true">In the book</button></div><p>Timur, or Tamerlane, builds an empire from Samarkand. His campaigns kill huge numbers of people. <span class="src"><a href="https://en.wikipedia.org/wiki/Timur">Source →</a></span></p></div></div>
@@ -425,32 +419,31 @@ nav{top:38px;border-top:1px solid rgba(255,255,255,.18)} section{scroll-margin-t
 <li><div class="arch-name">Tashkent, 1966</div><p>The official toll was 15. Some sources put it nearer 200. <a href="https://en.wikipedia.org/wiki/1966_Tashkent_earthquake">Source →</a></p></li>
 </ul></section>
 
-<section class="frombook" id="uz-book"><div class="sec-head"><span class="sec-no">V</span><h2>From the book</h2></div><p class="key">Only the historical events that are in the book. Events you mark in the timeline are added here.</p><div class="tl" style="margin-top:20px"></div></section>
-
 <div class="note"><b>About these notes</b> — Researched from outside sources, not copied from the book, so Fatland may give different figures. Unmarked entries may still be in the book. <a href="https://www.hachette.co.uk/titles/erika-fatland/sovietistan/9780857057754">Publisher’s page →</a></div>
 </main>
 <footer><div class="wrap"><div>Compiled with Claude · sources as linked</div><div>2026 · <b>gnutmi</b> · hosted on GitHub&nbsp;Pages</div></div></footer>
 <script>{
 const K='sovietistan-marks',$=i=>document.getElementById(i);let m={};
 try{m=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-const count=()=>$('n').textContent=document.querySelectorAll('.item.inbook').length;
+// every timeline gets its own copy of the Everything / In the book buttons
+document.querySelectorAll('section[id$="timeline"] .sec-head').forEach(h=>h.insertAdjacentHTML('afterend','<div class="filt"><button data-f="all" aria-pressed="true">Everything</button><button data-f="book" aria-pressed="false">In the book (<span></span>)</button></div>'));
+const count=()=>{$('n').textContent=document.querySelectorAll('.item.inbook').length;
+  document.querySelectorAll('[data-f=book] span').forEach(s=>s.textContent=s.closest('section').querySelectorAll('.item.inbook').length)};
 const set=(b,on)=>{b.closest('.item').classList.toggle('inbook',on);b.setAttribute('aria-pressed',on);b.textContent=on?'In the book':'Mark'};
 document.querySelectorAll('button.bk').forEach(b=>{
   if(b.id in m)set(b,m[b.id]);
-  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(b,on);m[b.id]=on;try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}count();fill()}});
-const f=o=>{document.body.classList.toggle('only',o);$('f-book').setAttribute('aria-pressed',o);$('f-all').setAttribute('aria-pressed',!o);where()};
-// "From the book" sections: copies of the timeline events marked as in the book
-const fill=()=>document.querySelectorAll('.frombook').forEach(s=>{
-  const box=s.querySelector('.tl');box.textContent='';
-  document.querySelectorAll('#'+s.id.replace('book','timeline')+' .tl-row.inbook').forEach(r=>{
-    const c=r.cloneNode(true);c.classList.remove('item','inbook');c.querySelector('.bk').remove();box.append(c)})});
-fill();
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(b,on);m[b.id]=on;try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}count()}});
+const f=(o,b)=>{const y=b.getBoundingClientRect().top;
+  document.body.classList.toggle('only',o);
+  document.querySelectorAll('#f-book,[data-f=book]').forEach(e=>e.setAttribute('aria-pressed',o));
+  document.querySelectorAll('#f-all,[data-f=all]').forEach(e=>e.setAttribute('aria-pressed',!o));
+  scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});where()}; // stay at the button that was tapped
 // The menu's second row follows the country being read, and both rows show where you are
 const NS=$('nav-sections'),CS=[...document.querySelectorAll('.country')];let cur=null;
 const where=()=>{
   const y=document.querySelector('nav').offsetHeight+98,at=a=>a.filter(e=>e.offsetParent&&e.getBoundingClientRect().top<=y).pop();
   const c=at(CS),shown=c||CS[0],pre=shown===CS[0]?'':shown.dataset.k+'-';
-  if(shown!==cur){cur=shown;NS.innerHTML=[['timeline','Timeline'],['people','People'],['terms','Terms'],['disputed','Disputed'],['book','Book']].filter(([i])=>$(pre+i)).map(([i,t])=>`<a href="#${pre+i}">${t}</a>`).join('')}
+  if(shown!==cur){cur=shown;NS.innerHTML=[['timeline','Timeline'],['people','People'],['terms','Terms'],['disputed','Disputed']].filter(([i])=>$(pre+i)).map(([i,t])=>`<a href="#${pre+i}">${t}</a>`).join('')}
   const links=[...NS.children];links.forEach(a=>a.hidden=!$(a.hash.slice(1)).offsetParent);
   const s=c&&at(links.map(a=>$(a.hash.slice(1))));
   // the trail at the top: Home > Sovietistan > country > section
@@ -459,6 +452,6 @@ const where=()=>{
   if(s)h.textContent=links.find(a=>a.hash==='#'+s.id).textContent;
   document.querySelectorAll('nav a').forEach(a=>{const on=c&&a.hash==='#'+c.id||s&&a.hash==='#'+s.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;where()})},{passive:true});addEventListener('resize',where);
-$('f-all').onclick=()=>f(false);$('f-book').onclick=()=>f(true);count();where();
+document.querySelectorAll('.filt button').forEach(b=>b.onclick=()=>f(b.id==='f-book'||b.dataset.f==='book',b));count();where();
 }</script>
 </body></html>
