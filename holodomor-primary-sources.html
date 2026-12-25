@@ -67,6 +67,9 @@
   nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
   nav.toc a:hover,nav.toc a:focus-visible{color:var(--stamp);border-color:var(--stamp)}
 
+  .home{position:sticky;top:0;z-index:50;display:block;background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;padding:11px max(24px,calc(50% - 416px))}
+  .home:hover,.home:focus-visible{text-decoration:underline}
+
   /* ---------- sections ---------- */
   section{padding:52px 0 8px}
   h2{
@@ -159,6 +162,7 @@
 </style>
 </head>
 <body>
+<a class="home" href="index.html">← Main page</a>
 
 <header>
   <div class="wrap">
